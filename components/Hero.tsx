@@ -5,7 +5,49 @@ import { motion } from "framer-motion"
 export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center px-6 lg:px-8 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
+      {/* Animated gradient background */}
+      <motion.div
+        animate={{
+          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+        className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background via-50% to-accent/10"
+        style={{
+          backgroundSize: "200% 200%",
+        }}
+      />
+      
+      {/* Floating orbs */}
+      <motion.div
+        animate={{
+          scale: [1, 1.2, 1],
+          opacity: [0.3, 0.5, 0.3],
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
+      />
+      <motion.div
+        animate={{
+          scale: [1, 1.3, 1],
+          opacity: [0.3, 0.6, 0.3],
+        }}
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 2,
+        }}
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
+      />
+      
       <div className="absolute inset-0 opacity-20">
         <div
           className="absolute inset-0"
@@ -54,7 +96,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 }}
-                  className="text-foreground inline-block whitespace-nowrap"
+                  className="text-foreground inline-block"
                 >
                   Pravallika{" "}
                   <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-text-shimmer bg-[length:200%_auto]">
@@ -67,9 +109,9 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6, duration: 0.6 }}
-                className="text-lg lg:text-xl text-muted-foreground leading-relaxed w-full text-justify"
+                className="text-lg lg:text-xl text-muted-foreground leading-loose max-w-4xl"
               >
-                Full-Stack Software Developer with 3+ years of experience building scalable, high-performance web applications for SaaS and FinTech platforms. I specialize in React, Next.js, TypeScript, Python, Go, and cloud deployments (AWS, Docker, Kubernetes).
+                Full-Stack Software Developer with 3+ years of experience building scalable, high-performance SaaS and FinTech applications using React, Next.js, TypeScript, Python, Go, AWS, Docker, and Kubernetes with focus on system design, API design, and security best practices.
               </motion.p>
             </motion.div>
 
@@ -77,9 +119,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.6 }}
-              className="text-lg lg:text-xl text-muted-foreground leading-relaxed w-full text-justify"
+              className="text-lg lg:text-xl text-muted-foreground leading-loose max-w-4xl"
             >
-              I design and deliver multi-tenant SaaS platforms, payment workflows (Stripe), microservices architectures, and responsive user interfaces. Experienced in Agile teams, I focus on translating complex business requirements into robust, maintainable, and production-ready software solutions.
+              Expert in technical leadership and cross-functional collaboration, architecting multi-tenant platforms, microservices, payment workflows (Stripe), and AI-driven solutions while mentoring engineers, conducting code reviews, and driving performance optimization across distributed systems.
             </motion.p>
 
             <motion.div
@@ -90,29 +132,33 @@ export default function Hero() {
             >
               <motion.a
                 href="#projects"
-                whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(0,0,0,0.15)" }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={{ scale: 1.05, y: -2, boxShadow: "0 20px 40px rgba(0,0,0,0.15)" }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 className="group relative px-8 py-4 bg-gradient-to-r from-primary to-primary/90 text-primary-foreground rounded-xl overflow-hidden transition-all shadow-lg shadow-primary/20 font-medium"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-primary/90 to-accent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <span className="relative flex items-center gap-2">
                   View my work
-                  <svg
-                    className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                  <motion.svg
+                    className="w-4 h-4"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
+                    whileHover={{ x: 4 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
+                  </motion.svg>
                 </span>
               </motion.a>
               <motion.a
                 href="/Pravallika_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.05, borderColor: "oklch(var(--primary))" }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={{ scale: 1.05, y: -2, borderColor: "oklch(var(--primary))" }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 className="px-8 py-4 border-2 border-border rounded-xl hover:bg-primary/5 transition-all font-medium backdrop-blur-sm"
               >
                 Download resume
@@ -164,22 +210,6 @@ export default function Hero() {
                     strokeLinejoin="round"
                     strokeWidth="2"
                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.1, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                href="tel:+919063246797"
-                className="text-muted-foreground hover:text-primary transition-colors p-2 rounded-lg hover:bg-primary/10"
-                aria-label="Phone"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                   />
                 </svg>
               </motion.a>

@@ -30,18 +30,26 @@ export default function BackToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
-          whileHover={{ scale: 1.1 }}
+          initial={{ opacity: 0, scale: 0.5, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.5, y: 20 }}
+          whileHover={{ scale: 1.15, y: -4 }}
           whileTap={{ scale: 0.9 }}
+          transition={{ type: "spring", stiffness: 400, damping: 17 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-3 bg-foreground text-background rounded-full shadow-lg z-50 hover:bg-foreground/90 transition-colors"
+          className="fixed bottom-24 right-8 p-4 bg-gradient-to-br from-primary to-accent text-primary-foreground rounded-full shadow-xl shadow-primary/30 z-50 hover:shadow-2xl hover:shadow-primary/40 transition-shadow backdrop-blur-sm"
           aria-label="Back to top"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <motion.svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            whileHover={{ y: -2 }}
+            transition={{ type: "spring", stiffness: 400 }}
+          >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-          </svg>
+          </motion.svg>
         </motion.button>
       )}
     </AnimatePresence>

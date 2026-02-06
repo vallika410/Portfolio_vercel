@@ -36,13 +36,13 @@ export default function Education() {
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
   return (
-    <section id="education" ref={ref} className="py-32 px-6 lg:px-8 bg-muted/20">
+    <section id="education" ref={ref} className="py-24 lg:py-28 px-6 lg:px-8 bg-muted/20">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="space-y-12"
+          className="space-y-10"
         >
           <div className="max-w-2xl">
             <motion.div
@@ -62,18 +62,30 @@ export default function Education() {
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: index * 0.15, duration: 0.6 }}
-                whileHover={{ y: -4 }}
+                transition={{ delay: index * 0.15, duration: 0.6, type: "spring", stiffness: 100 }}
+                whileHover={{ y: -6, scale: 1.01 }}
                 className="group relative"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="relative border-2 border-border/50 rounded-3xl p-8 bg-card group-hover:border-primary/50 transition-all shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-accent/20 to-primary/30 rounded-[2rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative bg-gradient-to-br from-card via-card to-card/80 backdrop-blur-sm border-2 border-border/50 rounded-[2rem] p-8 group-hover:border-primary/50 transition-all duration-300 shadow-xl hover:shadow-3xl hover:shadow-primary/10 overflow-hidden">
+                  {/* Top gradient bar - same as Impact by numbers */}
+                  <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-primary via-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-[2rem]" />
+                  {/* Decorative circle - same as Impact by numbers */}
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="space-y-4">
-                    <h3 className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
-                      {edu.degree}
-                    </h3>
+                    <div className="flex items-start justify-between gap-4 flex-wrap">
+                      <h3 className="text-3xl font-bold text-foreground group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-accent group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300 flex-1">
+                        {edu.degree}
+                      </h3>
+                      <motion.span
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="px-3 py-1 text-xs bg-primary/10 border border-primary/20 text-primary rounded-full font-medium"
+                      >
+                        {edu.period}
+                      </motion.span>
+                    </div>
                     <p className="text-xl text-primary font-medium">{edu.institution}</p>
-                    <p className="text-sm text-muted-foreground font-medium">{edu.period}</p>
                     <p className="text-muted-foreground leading-relaxed pt-2">{edu.details}</p>
                   </div>
                 </div>
