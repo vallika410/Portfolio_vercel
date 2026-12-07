@@ -6,14 +6,17 @@ import { useRef } from "react"
 
 const experiences = [
   {
-    role: "Software Developer",
+    role: "Front-End Developer",
     company: "ELAS Inc",
     location: "USA",
     period: "Oct 2025 – Present",
     description:
       "Architected and delivered multi-tenant enterprise SaaS platform with 6+ Next.js applications backed by FastAPI and Go microservices, supporting finance, operations, sales, admin, and analytics workflows.",
     achievements: [
-      "Designed shared React component framework reducing development time by ~40% and improving UI consistency",
+      "Led a company-level onboarding redesign through production so additional users could join existing accounts without restarting setup. Migrated login and signup and consolidated authentication across services.",
+      "Shipped timesheet entry and manager approval workflows, including hours-only and clock-time entry, start and break validation, and AI-assisted time entry.",
+      "Built and versioned a shared React library with 16 production components adopted by four modules. Documented it in Storybook and added Chromatic visual regression testing and automated publishing.",
+      "Led a React and Material UI major-version migration across a Module Federation platform and standardized design tokens across independently deployed applications.",
       "Implemented scalable Stripe billing lifecycle with subscription automation, webhook verification, and prorated upgrades/downgrades",
       "Established secure multi-tenant architecture with JWT authentication, RBAC, and database-level tenant isolation",
       "Led containerization using Docker, Kubernetes, and CI/CD pipelines improving release reliability and horizontal scalability",

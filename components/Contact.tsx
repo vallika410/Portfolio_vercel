@@ -90,7 +90,7 @@ export default function Contact() {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm text-muted-foreground font-medium">Phone</p>
-                  <p className="text-foreground font-semibold">+91 9063246797</p>
+                  <a href="tel:+16673546625" className="text-foreground font-semibold hover:underline">+1 (667) 354-6625</a>
                 </div>
               </motion.div>
 

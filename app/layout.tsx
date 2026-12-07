@@ -33,11 +33,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Pravallika Annapareddy" }],
   creator: "Pravallika Annapareddy",
-  metadataBase: new URL("https://pravallika-portfolio.vercel.app"),
+  metadataBase: new URL("https://pravallika-portfolio-one.vercel.app"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://pravallika-portfolio.vercel.app",
+    url: "https://pravallika-portfolio-one.vercel.app",
     title: "Pravallika Annapareddy - Full-Stack Software Developer",
     description:
       "Full-Stack Software Developer with 3+ years of experience building scalable SaaS and FinTech applications. Specialized in React, Next.js, TypeScript, Python, Go, AWS, Docker, and Kubernetes.",

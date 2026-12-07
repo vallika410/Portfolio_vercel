@@ -3,13 +3,13 @@ export default function StructuredData() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Pravallika Annapareddy",
-    url: "https://pravallika-portfolio.vercel.app",
-    image: "https://pravallika-portfolio.vercel.app/og-image.png",
+    url: "https://pravallika-portfolio-one.vercel.app",
+    image: "https://pravallika-portfolio-one.vercel.app/og-image.png",
     jobTitle: "Full-Stack Software Developer",
     description:
       "Full-Stack Software Developer with 3+ years of experience building scalable SaaS and FinTech applications.",
     email: "pravalika.ed@gmail.com",
-    telephone: "+919063246797",
+    telephone: "+16673546625",
     address: {
       "@type": "PostalAddress",
       addressCountry: "USA",
