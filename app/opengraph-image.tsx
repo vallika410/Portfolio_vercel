@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 
 export const runtime = "edge"
-export const alt = "Pravallika Annapareddy - Full-Stack Software Developer"
+export const alt = "Pravallika Annapareddy - Full-Stack Software Engineer"
 export const size = {
   width: 1200,
   height: 630,
@@ -55,7 +55,7 @@ export default async function Image() {
               fontWeight: 500,
             }}
           >
-            Full-Stack Software Developer
+            Full-Stack Software Engineer
           </div>
           <div
             style={{
@@ -66,7 +66,7 @@ export default async function Image() {
               lineHeight: 1.5,
             }}
           >
-            3+ years building scalable SaaS & FinTech applications with React, Next.js, TypeScript, Python, Go, AWS
+            4+ years building enterprise SaaS and FinTech applications
           </div>
           <div
             style={{

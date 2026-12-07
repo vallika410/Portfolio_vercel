@@ -4,10 +4,10 @@ export default function StructuredData() {
     "@type": "Person",
     name: "Pravallika Annapareddy",
     url: "https://pravallika-portfolio-one.vercel.app",
-    image: "https://pravallika-portfolio-one.vercel.app/og-image.png",
-    jobTitle: "Full-Stack Software Developer",
+    image: "https://pravallika-portfolio-one.vercel.app/opengraph-image",
+    jobTitle: "Full-Stack Software Engineer",
     description:
-      "Full-Stack Software Developer with 3+ years of experience building scalable SaaS and FinTech applications.",
+      "Full-Stack Software Engineer with 4+ years of experience building scalable SaaS and FinTech applications.",
     email: "pravalika.ed@gmail.com",
     telephone: "+16673546625",
     address: {
@@ -43,15 +43,6 @@ export default function StructuredData() {
       "Microservices",
     ],
     hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "Scrum Master Certification",
-        credentialCategory: "certification",
-        recognizedBy: {
-          "@type": "Organization",
-          name: "Scrum Alliance, Inc.",
-        },
-      },
       {
         "@type": "EducationalOccupationalCredential",
         name: "Project Management Professional (PMP)",

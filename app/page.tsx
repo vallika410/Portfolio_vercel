@@ -1,38 +1,220 @@
-import Navigation from "@/components/Navigation"
-import HeroHybrid from "@/components/HeroHybrid"
-import About from "@/components/About"
-import Stats from "@/components/Stats"
-import Experience from "@/components/Experience"
-import Skills from "@/components/Skills"
-import Projects from "@/components/Projects"
-import Education from "@/components/Education"
-import Certifications from "@/components/Certifications"
-import Contact from "@/components/Contact"
-import Footer from "@/components/Footer"
-import BackToTop from "@/components/BackToTop"
-import SmoothScroll from "@/components/SmoothScroll"
-import ScrollProgress from "@/components/ScrollProgress"
-import { ErrorBoundary } from "@/components/ErrorBoundary"
+import Image from "next/image"
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, Boxes, CreditCard, GitMerge, Timer, UserPlus } from "lucide-react"
+import ThemeToggle from "@/components/ThemeToggle"
+import "./portfolio.css"
+
+const nav = [
+  ["Work", "#experience"],
+  ["Projects", "#projects"],
+  ["About", "#about"],
+  ["Contact", "#contact"],
+]
+
+const elasWork = [
+  {
+    title: "Company onboarding",
+    icon: UserPlus,
+    body: "Moved setup from individual users to company accounts so new teammates can join without restarting onboarding. Led the redesign through production, migrated login and signup, and consolidated authentication across services.",
+  },
+  {
+    title: "Timesheets and approvals",
+    icon: Timer,
+    body: "Shipped hours-only and clock-time entry, break validation, and manager approval workflows. Tested AI-assisted time entry against the same validation rules.",
+  },
+  {
+    title: "Shared React components",
+    icon: Boxes,
+    body: "Built and versioned 16 production UI components used by four modules. Added Storybook documentation, Chromatic visual regression tests, and automated publishing. Led the React and Material UI migration across independently deployed micro-frontends.",
+  },
+  {
+    title: "Stripe billing",
+    icon: CreditCard,
+    body: "Built Stripe billing across the UI and API, including subscription changes, prorated checkout, seat limits, and billing-based access. Replaced per-company Stripe calls with a batch status API.",
+  },
+  {
+    title: "QuickBooks and ADP integrations",
+    icon: GitMerge,
+    body: "Rebuilt frontend and backend workflows for QuickBooks and ADP, including data mapping and sync. Built QuickBooks screens for invoices, bills, vendors, and customers, and added scheduled Yardi-to-QuickBooks syncs.",
+  },
+]
+
+const previousRoles = [
+  ["Kingston Technologies · Capital One", "May–Oct 2025", "Modernized financial systems with Django REST microservices and improved PostgreSQL query performance by about 30% through indexing and query tuning."],
+  ["Community Dreams Foundation", "Oct 2024–May 2025", "Built account and payment flows for a digital banking platform. Improved page load times by about 25% and built Node.js services for authentication and transactions."],
+  ["Infosys · Westpac", "Nov 2019–Dec 2021", "Built transaction reporting for a banking platform. Improved frontend performance by over 30% through code splitting, lazy loading, and memoization."],
+]
+
+const projects = [
+  ["Conduit", "Digital wallet and ledger", "Go microservices for double-entry transactions, with row locking and Redis-backed idempotency to protect balances during retries.", "Go, gRPC, PostgreSQL, Redis", "Conduit"],
+  ["Coffer", "Digital banking API", "Banking API with atomic transfers, a double-entry ledger, and deterministic locking for concurrent transfers.", "Java, Spring Boot, PostgreSQL, Flyway", "Coffer"],
+  ["Cadence", "Issue tracker", "Multi-workspace issue tracking with a drag-and-drop Kanban board and authorization enforced in each GraphQL resolver.", "Next.js, TypeScript, GraphQL, Prisma", "Cadence"],
+  ["Pulse", "Paper-trading dashboard", "Simulated trades, streaming prices, and a portfolio that tracks positions and profit and loss in real time.", "Flask, PostgreSQL, Redis, WebSocket", "Pulse"],
+  ["Haven", "E-commerce storefront", "A storefront with persistent carts, server-side checkout, product administration, and S3 image uploads.", "React, Node.js, MongoDB, AWS S3", "haven"],
+]
+
+const skills = [
+  ["Frontend", "React, Next.js, TypeScript, Material UI, Storybook, Chromatic, Module Federation"],
+  ["Backend", "Python, Go, Java, FastAPI, Django REST, Spring Boot, Node.js, gRPC, Stripe"],
+  ["Data and infrastructure", "PostgreSQL, Redis, Docker, Kubernetes, AWS, CI/CD, Prometheus"],
+  ["AI and testing", "LangGraph, LangChain, Jest, React Testing Library, pytest, visual regression"],
+]
+
+const education = [
+  ["M.S. in Systems Engineering", "University of Maryland, Baltimore County", "2024"],
+  ["M.Tech. in Mining Engineering", "National Institute of Technology, Rourkela", "2019"],
+  ["B.Tech. in Civil Engineering", "Mahatma Gandhi Institute of Technology, JNTUH", "2017"],
+]
+
+const credentials = [
+  ["AWS Certified Developer – Associate", "Amazon Web Services", "/Associate.png", "https://www.credly.com/badges/aca6ea2c-aaa9-48a8-b2ba-5bb24f93e9e8/linked_in_profile"],
+  ["AWS Certified Cloud Practitioner", "Amazon Web Services", "/CloudPrac.png", "https://www.credly.com/badges/2210ec03-c04b-4b10-a267-3c1a2f36fca7/linked_in_profile"],
+  ["Project Management Professional (PMP)", "Project Management Institute", "/PMP.png", "https://www.credly.com/badges/e3902422-1b14-44a3-a455-35395d46c6e9/linked_in_profile"],
+  ["Certified ScrumMaster (CSM)", "Scrum Alliance · Expired September 2026", "/Scrum.png", "https://bcert.me/bc/html/show-badge.html?b=krjrphlv"],
+]
 
 export default function Home() {
   return (
-    <ErrorBoundary>
-      <SmoothScroll />
-      <ScrollProgress />
-      <Navigation />
-      <main className="min-h-screen">
-        <HeroHybrid />
-        <About />
-        <Stats />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Education />
-        <Certifications />
-        <Contact />
+    <div className="portfolio" id="home">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="portfolio-header">
+        <div className="portfolio-wrap portfolio-nav">
+          <a className="portfolio-name" href="#home">Pravallika Annapareddy</a>
+          <nav aria-label="Main navigation">
+            {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          </nav>
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <main id="main" className="portfolio-wrap">
+        <section className="portfolio-hero" aria-labelledby="hero-title">
+          <div>
+            <p className="portfolio-label">Full-stack software engineer</p>
+            <h1 id="hero-title">Pravallika<br />Annapareddy<span>.</span></h1>
+            <p className="portfolio-intro">
+              I build enterprise software across frontend and backend. At ELAS, I work on onboarding,
+              billing, payroll and accounting integrations, and the shared React components that connect the platform.
+            </p>
+            <div className="portfolio-actions">
+              <a className="portfolio-button portfolio-button-primary" href="#experience">See my work <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="portfolio-button" href="/Pravallika_Resume.pdf">Résumé <ArrowDownToLine size={17} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <aside className="portfolio-snapshot" aria-label="Experience in numbers">
+            <p className="portfolio-label">Work in numbers</p>
+            <dl>
+              <div><dt>Years in software development</dt><dd>4+</dd></div>
+              <div><dt>ELAS tickets shipped to production</dt><dd>175</dd></div>
+              <div><dt>Shared React components</dt><dd>16</dd></div>
+              <div><dt>Modules using the library</dt><dd>4</dd></div>
+            </dl>
+            <p>ELAS figures reflect the September 2026 review.</p>
+          </aside>
+        </section>
+
+        <section className="portfolio-section" id="experience" aria-labelledby="work-title">
+          <header className="section-heading">
+            <p className="portfolio-label">Experience</p>
+            <h2 id="work-title">What I built at ELAS</h2>
+            <p>Front-End Developer · October 2025 to present</p>
+          </header>
+          <div className="work-grid">
+            {elasWork.map(({ title, icon: Icon, body }) => (
+              <article className="portfolio-card work-card" key={title}>
+                <Icon size={22} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
+          </div>
+          <h3 className="previous-title">Earlier engineering roles</h3>
+          <ul className="role-list">
+            {previousRoles.map(([company, period, body]) => (
+              <li key={company}>
+                <div><h4>{company}</h4><p>{period}</p></div>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="portfolio-section" id="projects" aria-labelledby="projects-title">
+          <header className="section-heading">
+            <p className="portfolio-label">GitHub</p>
+            <h2 id="projects-title">Selected projects</h2>
+          </header>
+          <div className="project-grid">
+            {projects.map(([name, title, description, stack, repo]) => (
+              <article className="portfolio-card project-card" key={repo}>
+                <p className="portfolio-label">{title}</p>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <ul className="portfolio-tags" aria-label="Technologies">
+                  {stack.split(", ").map((tech) => <li key={tech}>{tech}</li>)}
+                </ul>
+                <a href={`https://github.com/vallika410/${repo}`} aria-label={`View ${name} source on GitHub`}>
+                  View source <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="portfolio-section" id="about" aria-labelledby="about-title">
+          <header className="section-heading">
+            <p className="portfolio-label">About</p>
+            <h2 id="about-title">How I work</h2>
+            <p>I’ve worked on enterprise SaaS and financial systems. I take features from API design and implementation through testing, deployment, and production support.</p>
+          </header>
+          <div id="skills" className="background-grid">
+            {skills.map(([title, stack]) => (
+              <div className="portfolio-card" key={title}><h3>{title}</h3><p>{stack}</p></div>
+            ))}
+          </div>
+          <div className="credentials-grid">
+            <section id="education" aria-labelledby="education-title">
+              <h3 id="education-title">Education</h3>
+              <ul>
+                {education.map(([degree, school, year]) => (
+                  <li key={degree}><strong>{degree}</strong><p>{school} · {year}</p></li>
+                ))}
+              </ul>
+            </section>
+            <section id="certifications" aria-labelledby="certifications-title">
+              <h3 id="certifications-title">Certifications</h3>
+              <ul>
+                {credentials.map(([title, issuer, image, href]) => (
+                  <li key={title}>
+                    <a className="credential" href={href}>
+                      <Image src={image} alt="" width={34} height={34} />
+                      <span><strong>{title}</strong><span>{issuer}</span></span>
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <section className="portfolio-section portfolio-contact" id="contact" aria-labelledby="contact-title">
+          <div>
+            <p className="portfolio-label">Contact</p>
+            <h2 id="contact-title">Get in touch</h2>
+            <a href="mailto:pravalika.ed@gmail.com">pravalika.ed@gmail.com</a>
+            <a href="tel:+16673546625">+1 (667) 354-6625</a>
+          </div>
+          <div className="portfolio-actions">
+            <a className="portfolio-button" href="https://www.linkedin.com/in/pravallika797">LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="portfolio-button" href="https://github.com/vallika410">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </div>
+        </section>
       </main>
-      <Footer />
-      <BackToTop />
-    </ErrorBoundary>
+
+      <footer className="portfolio-wrap portfolio-footer">
+        <span>Pravallika Annapareddy</span>
+        <a href="#home">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a>
+      </footer>
+    </div>
   )
 }
