@@ -22,11 +22,6 @@ const elasWork = [
     body: "Shipped hours-only and clock-time entry, break validation, and manager approval workflows. Tested AI-assisted time entry against the same validation rules.",
   },
   {
-    title: "Shared React components",
-    icon: Boxes,
-    body: "Built and versioned 16 production UI components used by four modules. Added Storybook documentation, Chromatic visual regression tests, and automated publishing. Led the React and Material UI migration across independently deployed micro-frontends.",
-  },
-  {
     title: "Stripe billing",
     icon: CreditCard,
     body: "Built Stripe billing across the UI and API, including subscription changes, prorated checkout, seat limits, and billing-based access. Replaced per-company Stripe calls with a batch status API.",
@@ -118,6 +113,28 @@ export default function Home() {
             <h2 id="work-title">What I built at ELAS</h2>
             <p>Front-End Developer · October 2025 to present</p>
           </header>
+          <article className="featured-library" id="shared-react-library" aria-labelledby="library-title">
+            <header>
+              <div className="featured-library-icon"><Boxes size={24} aria-hidden="true" /></div>
+              <p className="portfolio-label">Featured case study</p>
+              <h3 id="library-title">A shared React library for four ELAS modules</h3>
+              <p>My role: built, documented, and versioned the shared UI library.</p>
+            </header>
+            <div className="library-story">
+              <div>
+                <h4>The problem</h4>
+                <p>Teams working on independently deployed micro-frontends were rebuilding the same tables, dialogs, and form controls. Each copy gave teams another implementation to maintain.</p>
+              </div>
+              <div>
+                <h4>What I built</h4>
+                <p>I packaged reusable components in a versioned library and documented them in Storybook. I added Chromatic visual regression tests and automated publishing, and aligned React and Material UI versions across the micro-frontends.</p>
+              </div>
+              <div>
+                <h4>What shipped</h4>
+                <p>CRM, Onboarding, Integrations, and Timesheets adopted the library. It had <strong>16 production UI components</strong> by the September 2026 review, including data tables, dropdowns, dialogs, and a module switcher.</p>
+              </div>
+            </div>
+          </article>
           <div className="work-grid">
             {elasWork.map(({ title, icon: Icon, body }) => (
               <article className="portfolio-card work-card" key={title}>
