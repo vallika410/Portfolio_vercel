@@ -39,12 +39,59 @@ const previousRoles = [
   ["Infosys · Westpac", "Nov 2019–Dec 2021", "Built transaction reporting for a banking platform. Improved frontend performance by over 30% through code splitting, lazy loading, and memoization."],
 ]
 
-const projects = [
-  ["Conduit", "Digital wallet and ledger", "Go microservices for double-entry transactions, with row locking and Redis-backed idempotency to protect balances during retries.", "Go, gRPC, PostgreSQL, Redis", "Conduit"],
-  ["Coffer", "Digital banking API", "Banking API with atomic transfers, a double-entry ledger, and deterministic locking for concurrent transfers.", "Java, Spring Boot, PostgreSQL, Flyway", "Coffer"],
-  ["Cadence", "Issue tracker", "Multi-workspace issue tracking with a drag-and-drop Kanban board and authorization enforced in each GraphQL resolver.", "Next.js, TypeScript, GraphQL, Prisma", "Cadence"],
-  ["Pulse", "Paper-trading dashboard", "Simulated trades, streaming prices, and a portfolio that tracks positions and profit and loss in real time.", "Flask, PostgreSQL, Redis, WebSocket", "Pulse"],
-  ["Haven", "E-commerce storefront", "A storefront with persistent carts, server-side checkout, product administration, and S3 image uploads.", "React, Node.js, MongoDB, AWS S3", "haven"],
+type Project = {
+  name: string
+  title: string
+  description: string
+  stack: string
+  repo: string
+  preview?: { src: string; alt: string }
+}
+
+const projects: Project[] = [
+  {
+    name: "Pulse",
+    title: "Paper-trading dashboard",
+    description: "Simulated trades, streaming prices, and a portfolio that tracks positions and profit and loss in real time.",
+    stack: "Flask, PostgreSQL, Redis, WebSocket",
+    repo: "Pulse",
+    preview: {
+      src: "/projects/pulse.webp",
+      alt: "Pulse demo trading dashboard showing a price chart, market overview, and an order ticket",
+    },
+  },
+  {
+    name: "Cadence",
+    title: "Issue tracker",
+    description: "Multi-workspace issue tracking with a drag-and-drop Kanban board and authorization enforced in each GraphQL resolver.",
+    stack: "Next.js, TypeScript, GraphQL, Prisma",
+    repo: "Cadence",
+    preview: {
+      src: "/projects/cadence.webp",
+      alt: "Cadence demo Kanban board with sample issues grouped by backlog, to do, in progress, and done",
+    },
+  },
+  {
+    name: "Conduit",
+    title: "Digital wallet and ledger",
+    description: "Go microservices for double-entry transactions, with row locking and Redis-backed idempotency to protect balances during retries.",
+    stack: "Go, gRPC, PostgreSQL, Redis",
+    repo: "Conduit",
+  },
+  {
+    name: "Coffer",
+    title: "Digital banking API",
+    description: "Banking API with atomic transfers, a double-entry ledger, and deterministic locking for concurrent transfers.",
+    stack: "Java, Spring Boot, PostgreSQL, Flyway",
+    repo: "Coffer",
+  },
+  {
+    name: "Haven",
+    title: "E-commerce storefront",
+    description: "A storefront with persistent carts, server-side checkout, product administration, and S3 image uploads.",
+    stack: "React, Node.js, MongoDB, AWS S3",
+    repo: "haven",
+  },
 ]
 
 const skills = [
@@ -161,15 +208,21 @@ export default function Home() {
             <h2 id="projects-title">Selected projects</h2>
           </header>
           <div className="project-grid">
-            {projects.map(([name, title, description, stack, repo]) => (
-              <article className="portfolio-card project-card" key={repo}>
+            {projects.map(({ name, title, description, stack, repo, preview }) => (
+              <article className={preview ? "portfolio-card project-card project-card-preview" : "portfolio-card project-card"} key={repo}>
+                {preview && (
+                  <a className="project-preview" href={preview.src} aria-label={`View full-size screenshot of ${name}`}>
+                    <Image src={preview.src} alt={preview.alt} width={1440} height={900} sizes="(max-width: 592px) calc(100vw - 64px), (max-width: 1200px) 45vw, 520px" />
+                    <span><ArrowUpRight size={15} aria-hidden="true" /> View screenshot</span>
+                  </a>
+                )}
                 <p className="portfolio-label">{title}</p>
                 <h3>{name}</h3>
                 <p>{description}</p>
                 <ul className="portfolio-tags" aria-label="Technologies">
                   {stack.split(", ").map((tech) => <li key={tech}>{tech}</li>)}
                 </ul>
-                <a href={`https://github.com/vallika410/${repo}`} aria-label={`View ${name} source on GitHub`}>
+                <a className="project-source" href={`https://github.com/vallika410/${repo}`} aria-label={`View ${name} source on GitHub`}>
                   View source <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               </article>
