@@ -213,3 +213,100 @@
 .theme-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); border-radius: .55rem; color: var(--ink); background: var(--panel); }
 button.theme-toggle { cursor: pointer; }
 button.theme-toggle:hover { border-color: var(--accent-ink); }
+
+html:has(.project-viewer[open]) { overflow: hidden; }
+
+.project-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 2rem), 88rem);
+  height: min(calc(100% - 2rem), 68rem);
+  height: min(calc(100dvh - 2rem), 68rem);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: .85rem;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 1rem 4rem #05140ca0;
+}
+
+.project-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.project-viewer::backdrop { background: #081810c9; }
+
+.viewer-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.portfolio .viewer-title {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+  line-height: 1.4;
+}
+
+.viewer-controls { display: flex; align-items: center; gap: .35rem; }
+
+.viewer-header button {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: .5rem;
+  border: 1px solid var(--rule);
+  border-radius: .45rem;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: .83rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.viewer-header button:not(:disabled):hover { border-color: var(--accent-ink); }
+.viewer-header button:disabled { opacity: .5; cursor: default; }
+.viewer-controls output { min-width: 3.2rem; color: var(--quiet); text-align: center; font-size: .83rem; font-variant-numeric: tabular-nums; }
+
+.viewer-viewport {
+  container-type: size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+}
+
+.viewer-viewport:focus-visible { outline-offset: -4px; }
+
+.viewer-stage {
+  display: grid;
+  min-width: 100%;
+  min-height: 100%;
+  width: max-content;
+  padding: 1rem;
+  place-items: center;
+}
+
+.viewer-stage img {
+  display: block;
+  width: calc(min(100cqw - 2rem, (100cqh - 2rem) * 1.6, 1440px) * var(--viewer-zoom));
+  max-width: none;
+  height: auto;
+  border-radius: .3rem;
+}
+
+@media (max-width: 37rem) {
+  .project-viewer { width: calc(100% - 1rem); height: calc(100dvh - 1rem); }
+  .viewer-header { grid-template-columns: minmax(0, 1fr) auto; gap: .45rem; padding: .55rem .75rem; }
+  .viewer-controls { grid-column: 1 / -1; grid-row: 2; }
+  .viewer-close { grid-column: 2; grid-row: 1; }
+}

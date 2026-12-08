@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, Boxes, CreditCard, GitMerge, Timer, UserPlus } from "lucide-react"
+import ProjectPreview from "@/components/ProjectPreview"
 import ThemeToggle from "@/components/ThemeToggle"
 import "./portfolio.css"
 
@@ -227,16 +228,11 @@ export default function Home() {
           <div className="project-grid">
             {projects.map(({ name, title, description, stack, repo, preview }, index) => (
               <article className="portfolio-card project-card" key={repo}>
-                <a className="project-preview" href={preview.src} aria-label={`View full-size ${preview.kind} of ${name}`}>
-                  <Image
-                    src={preview.src}
-                    alt={preview.alt}
-                    width={1440}
-                    height={900}
-                    sizes={`(max-width: 592px) calc(100vw - 64px), (max-width: 832px) 43vw, ${index < 2 ? "min(43vw, 530px)" : "min(28vw, 338px)"}`}
-                  />
-                  <span><ArrowUpRight size={15} aria-hidden="true" /> View {preview.kind}</span>
-                </a>
+                <ProjectPreview
+                  name={name}
+                  {...preview}
+                  sizes={`(max-width: 592px) calc(100vw - 64px), (max-width: 832px) 43vw, ${index < 2 ? "min(43vw, 530px)" : "min(28vw, 338px)"}`}
+                />
                 <p className="portfolio-label">{title}</p>
                 <h3>{name}</h3>
                 <p>{description}</p>
