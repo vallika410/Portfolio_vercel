@@ -45,7 +45,7 @@ type Project = {
   description: string
   stack: string
   repo: string
-  preview?: { src: string; alt: string }
+  preview: { src: string; alt: string; kind: "screenshot" | "diagram" }
 }
 
 const projects: Project[] = [
@@ -57,6 +57,7 @@ const projects: Project[] = [
     repo: "Pulse",
     preview: {
       src: "/projects/pulse.webp",
+      kind: "screenshot",
       alt: "Pulse demo trading dashboard showing a price chart, market overview, and an order ticket",
     },
   },
@@ -68,6 +69,7 @@ const projects: Project[] = [
     repo: "Cadence",
     preview: {
       src: "/projects/cadence.webp",
+      kind: "screenshot",
       alt: "Cadence demo Kanban board with sample issues grouped by backlog, to do, in progress, and done",
     },
   },
@@ -77,6 +79,11 @@ const projects: Project[] = [
     description: "Go microservices for double-entry transactions, with row locking and Redis-backed idempotency to protect balances during retries.",
     stack: "Go, gRPC, PostgreSQL, Redis",
     repo: "Conduit",
+    preview: {
+      src: "/projects/conduit.webp",
+      kind: "diagram",
+      alt: "Conduit architecture: the REST gateway routes gRPC calls to account and ledger services. PostgreSQL stores balances and ledger records, and Redis stores idempotency keys.",
+    },
   },
   {
     name: "Coffer",
@@ -84,6 +91,11 @@ const projects: Project[] = [
     description: "Banking API with atomic transfers, a double-entry ledger, and deterministic locking for concurrent transfers.",
     stack: "Java, Spring Boot, PostgreSQL, Flyway",
     repo: "Coffer",
+    preview: {
+      src: "/projects/coffer.webp",
+      kind: "diagram",
+      alt: "Coffer architecture: REST requests flow through the Spring controller, account service, and JPA repository to PostgreSQL. Transfers lock both account rows and write both ledger entries in one transaction.",
+    },
   },
   {
     name: "Haven",
@@ -91,6 +103,11 @@ const projects: Project[] = [
     description: "A storefront with persistent carts, server-side checkout, product administration, and S3 image uploads.",
     stack: "React, Node.js, MongoDB, AWS S3",
     repo: "haven",
+    preview: {
+      src: "/projects/haven.webp",
+      kind: "screenshot",
+      alt: "Haven demo storefront homepage showing featured product photos and prices",
+    },
   },
 ]
 
@@ -208,14 +225,18 @@ export default function Home() {
             <h2 id="projects-title">Selected projects</h2>
           </header>
           <div className="project-grid">
-            {projects.map(({ name, title, description, stack, repo, preview }) => (
-              <article className={preview ? "portfolio-card project-card project-card-preview" : "portfolio-card project-card"} key={repo}>
-                {preview && (
-                  <a className="project-preview" href={preview.src} aria-label={`View full-size screenshot of ${name}`}>
-                    <Image src={preview.src} alt={preview.alt} width={1440} height={900} sizes="(max-width: 592px) calc(100vw - 64px), (max-width: 1200px) 45vw, 520px" />
-                    <span><ArrowUpRight size={15} aria-hidden="true" /> View screenshot</span>
-                  </a>
-                )}
+            {projects.map(({ name, title, description, stack, repo, preview }, index) => (
+              <article className="portfolio-card project-card" key={repo}>
+                <a className="project-preview" href={preview.src} aria-label={`View full-size ${preview.kind} of ${name}`}>
+                  <Image
+                    src={preview.src}
+                    alt={preview.alt}
+                    width={1440}
+                    height={900}
+                    sizes={`(max-width: 592px) calc(100vw - 64px), (max-width: 832px) 43vw, ${index < 2 ? "min(43vw, 530px)" : "min(28vw, 338px)"}`}
+                  />
+                  <span><ArrowUpRight size={15} aria-hidden="true" /> View {preview.kind}</span>
+                </a>
                 <p className="portfolio-label">{title}</p>
                 <h3>{name}</h3>
                 <p>{description}</p>
