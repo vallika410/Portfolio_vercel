@@ -8,7 +8,7 @@ import "./globals.css"
 
 const geist = Geist({ subsets: ["latin"] })
 const title = "Pravallika Annapareddy | Full-Stack Software Engineer"
-const description = "Full-stack software engineer with 4+ years building enterprise SaaS and FinTech. Explore recent ELAS work on onboarding, timesheets, Stripe, and shared React components."
+const description = "Full-stack software engineer with 4+ years in enterprise SaaS and fintech. Explore Stripe billing, company onboarding, accounting integrations, and Waymark, a React and Go prototype."
 
 export const metadata: Metadata = {
   title: title,

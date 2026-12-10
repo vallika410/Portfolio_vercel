@@ -13,24 +13,24 @@ const nav = [
 
 const elasWork = [
   {
-    title: "Company onboarding",
-    icon: UserPlus,
-    body: "Moved setup from individual users to company accounts so new teammates can join without restarting onboarding. Led the redesign through production, migrated login and signup, and consolidated authentication across services.",
-  },
-  {
-    title: "Timesheets and approvals",
-    icon: Timer,
-    body: "Shipped hours-only and clock-time entry, break validation, and manager approval workflows. Tested AI-assisted time entry against the same validation rules.",
-  },
-  {
     title: "Stripe billing",
     icon: CreditCard,
     body: "Built Stripe billing across the UI and API, including subscription changes, prorated checkout, seat limits, and billing-based access. Replaced per-company Stripe calls with a batch status API.",
   },
   {
+    title: "Company onboarding",
+    icon: UserPlus,
+    body: "Moved setup from individual users to company accounts so new teammates can join without restarting onboarding. Led the redesign through production, migrated login and signup, and consolidated authentication across services.",
+  },
+  {
     title: "QuickBooks and ADP integrations",
     icon: GitMerge,
     body: "Rebuilt frontend and backend workflows for QuickBooks and ADP, including data mapping and sync. Built QuickBooks screens for invoices, bills, vendors, and customers, and added scheduled Yardi-to-QuickBooks syncs.",
+  },
+  {
+    title: "Timesheets and approvals",
+    icon: Timer,
+    body: "Shipped hours-only and clock-time entry, break validation, and manager approval workflows. Tested AI-assisted time entry against the same validation rules.",
   },
 ]
 
@@ -45,11 +45,22 @@ type Project = {
   title: string
   description: string
   stack: string
-  repo: string
+  repo?: string
   preview: { src: string; alt: string; kind: "screenshot" | "diagram" }
 }
 
 const projects: Project[] = [
+  {
+    name: "Waymark",
+    title: "Travel comparison prototype",
+    description: "Built a React interface and Go API to compare two stays by nearby food and essentials. Includes an offline demo and provider adapters tested with simulated responses.",
+    stack: "React, TypeScript, Go, REST",
+    preview: {
+      src: "/projects/waymark.webp",
+      kind: "screenshot",
+      alt: "Waymark demo showing two selected San Francisco stays and a comparison of nearby food and essentials",
+    },
+  },
   {
     name: "Pulse",
     title: "Paper-trading dashboard",
@@ -152,8 +163,8 @@ export default function Home() {
             <p className="portfolio-label">Full-stack software engineer</p>
             <h1 id="hero-title">Pravallika<br />Annapareddy<span>.</span></h1>
             <p className="portfolio-intro">
-              I build enterprise software across frontend and backend. At ELAS, I work on onboarding,
-              billing, payroll and accounting integrations, and the shared React components that connect the platform.
+              At ELAS, I built Stripe billing across the UI and API, led company onboarding and authentication changes,
+              and rebuilt accounting and payroll integrations. I build React and TypeScript interfaces backed by APIs and data pipelines.
             </p>
             <div className="portfolio-actions">
               <a className="portfolio-button portfolio-button-primary" href="#experience">See my work <ArrowRight size={17} aria-hidden="true" /></a>
@@ -178,6 +189,15 @@ export default function Home() {
             <h2 id="work-title">What I built at ELAS</h2>
             <p>Front-End Developer · October 2025 to present</p>
           </header>
+          <div className="work-grid">
+            {elasWork.map(({ title, icon: Icon, body }) => (
+              <article className="portfolio-card work-card" key={title}>
+                <Icon size={22} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
+          </div>
           <article className="featured-library" id="shared-react-library" aria-labelledby="library-title">
             <header>
               <div className="featured-library-icon"><Boxes size={24} aria-hidden="true" /></div>
@@ -200,15 +220,6 @@ export default function Home() {
               </div>
             </div>
           </article>
-          <div className="work-grid">
-            {elasWork.map(({ title, icon: Icon, body }) => (
-              <article className="portfolio-card work-card" key={title}>
-                <Icon size={22} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
-            ))}
-          </div>
           <h3 className="previous-title">Earlier engineering roles</h3>
           <ul className="role-list">
             {previousRoles.map(([company, period, body]) => (
@@ -222,16 +233,15 @@ export default function Home() {
 
         <section className="portfolio-section" id="projects" aria-labelledby="projects-title">
           <header className="section-heading">
-            <p className="portfolio-label">GitHub</p>
             <h2 id="projects-title">Selected projects</h2>
           </header>
           <div className="project-grid">
             {projects.map(({ name, title, description, stack, repo, preview }, index) => (
-              <article className="portfolio-card project-card" key={repo}>
+              <article className="portfolio-card project-card" key={name}>
                 <ProjectPreview
                   name={name}
                   {...preview}
-                  sizes={`(max-width: 592px) calc(100vw - 64px), (max-width: 832px) 43vw, ${index < 2 ? "min(43vw, 530px)" : "min(28vw, 338px)"}`}
+                  sizes={`(max-width: 592px) calc(100vw - 64px), (max-width: 1000px) 43vw, ${index < 2 ? "min(43vw, 530px)" : "min(22vw, 260px)"}`}
                 />
                 <p className="portfolio-label">{title}</p>
                 <h3>{name}</h3>
@@ -239,9 +249,9 @@ export default function Home() {
                 <ul className="portfolio-tags" aria-label="Technologies">
                   {stack.split(", ").map((tech) => <li key={tech}>{tech}</li>)}
                 </ul>
-                <a className="project-source" href={`https://github.com/vallika410/${repo}`} aria-label={`View ${name} source on GitHub`}>
+                {repo && <a className="project-source" href={`https://github.com/vallika410/${repo}`} aria-label={`View ${name} source on GitHub`}>
                   View source <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+                </a>}
               </article>
             ))}
           </div>
